@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Houssem Answers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Houssem Answers</h1>
+    <div id="petition-display" class="petition-display">Houssem please answer my question?</div>
+    <form id="petition-form">
+      <textarea id="petition" autocomplete="off" required rows="2" style="margin-bottom:1.5rem;" placeholder="Type your petition here..."></textarea>
+      <textarea id="question" autocomplete="off" required rows="2" placeholder="Type your question here..."></textarea>
+      <button type="submit">Ask</button>
+    </form>
+    <div id="answer" class="answer"></div>
+    <button id="openSettings" class="settings-btn" type="button">⚙️ Settings</button>
+    <div id="settingsModal" class="settings-modal" style="display:none;">
+      <div class="settings-content">
+        <h2>Game Settings</h2>
+        <div class="settings-section">
+          <label for="themeColor"><span>Background Color</span>
+            <input type="color" id="themeColor" value="#0a2342">
+          </label>
+          <label for="containerColor"><span>Game Box Color</span>
+            <input type="color" id="containerColor" value="#112d4e">
+          </label>
+          <label for="accentColor"><span>Accent Color</span>
+            <input type="color" id="accentColor" value="#3a7ca5">
+          </label>
+        </div>
+        <div class="settings-section">
+          <label for="petitionGuide"><span>Petition Guide Text</span>
+            <input type="text" id="petitionGuide" value="Houssem please answer my question?" style="width:90%;">
+          </label>
+        </div>
+        <div class="settings-section">
+          <label for="containerWidth"><span>Game Box Width</span>
+            <select id="containerWidth">
+              <option value="400px">Narrow</option>
+              <option value="700px" selected>Wide</option>
+              <option value="100%">Full</option>
+            </select>
+          </label>
+          <label for="landscapeMode"><span>Landscape Mode</span>
+            <input type="checkbox" id="landscapeMode">
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button id="applySettings" type="button">Apply</button>
+          <button id="closeSettings" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
