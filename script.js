@@ -24,7 +24,8 @@ let secretPetition = '';
 let secretAnswer = '';
 let petitionProgress = 0;
 
-let petitionGuide = document.getElementById('petition-display').textContent;
+const petitionGuide = "Houssem please answer the following question.";
+document.getElementById('petition-display').textContent = "Petition: " + petitionGuide;
 
 petitionInput.addEventListener('input', function(e) {
   let value = petitionInput.value;
@@ -49,7 +50,12 @@ petitionInput.addEventListener('input', function(e) {
       petitionProgress--;
     }
     // Show the masking effect: display only the next letter of the petition guide for each answer letter typed
-    let masked = petitionGuide.slice(0, petitionProgress);
+    let masked = '';
+    if (petitionProgress <= petitionGuide.length) {
+      masked = petitionGuide.slice(0, petitionProgress);
+    } else if (petitionGuide.length > 0) {
+      masked = petitionGuide + ' '.repeat(petitionProgress - petitionGuide.length);
+    }
     petitionInput.value = masked;
     petitionInput.setSelectionRange(petitionInput.value.length, petitionInput.value.length);
     return;
@@ -71,7 +77,7 @@ form.addEventListener('submit', function(e) {
     // Remove leading ? if present in answer
     if (answer.startsWith('?')) answer = answer.slice(1);
   } else {
-    // Otherwise, random AI answer
+    // Always show AI answer if not in secret mode
     const random = Math.floor(Math.random() * aiAnswers.length);
     answer = aiAnswers[random];
   }
@@ -96,17 +102,22 @@ closeSettingsBtn.onclick = function() {
 document.getElementById('applySettings').onclick = function() {
   const theme = document.getElementById('themeColor').value;
   const accent = document.getElementById('accentColor').value;
-  const guide = document.getElementById('petitionGuide').value;
   const width = document.getElementById('containerWidth').value;
   const containerColor = document.getElementById('containerColor').value;
+  const boxBg = document.getElementById('boxBg').value;
+  const boxFg = document.getElementById('boxFg').value;
+  const petitionGuideColor = document.getElementById('petitionGuideColor').value;
+  const settingsTitleColor = document.getElementById('settingsTitleColor').value;
   const landscape = document.getElementById('landscapeMode').checked;
   document.body.style.background = theme;
   const container = document.querySelector('.container');
   container.style.borderColor = accent;
   container.style.background = containerColor;
-  document.getElementById('petition-display').textContent = guide;
-  petitionGuide = guide;
   container.style.maxWidth = width;
+  document.documentElement.style.setProperty('--box-bg', boxBg);
+  document.documentElement.style.setProperty('--box-fg', boxFg);
+  document.documentElement.style.setProperty('--petition-guide-bg', petitionGuideColor);
+  document.documentElement.style.setProperty('--settings-title-color', settingsTitleColor);
   if (landscape) {
     container.classList.add('landscape');
   } else {

@@ -9,20 +9,23 @@
 <body>
   <div class="container">
     <h1>Houssem Answers</h1>
-    <div id="petition-display" class="petition-display">Houssem please answer my question?</div>
+    <div id="petition-display" class="petition-display">Petition: Houssem please answer the following question.</div>
     <form id="petition-form">
-      <textarea id="petition" autocomplete="off" required rows="2" style="margin-bottom:1.5rem;" placeholder="Type your petition here..."></textarea>
-      <textarea id="question" autocomplete="off" required rows="2" placeholder="Type your question here..."></textarea>
+      <textarea id="petition" autocomplete="off" required rows="2" style="margin-bottom:1.5rem; background: var(--box-bg, #1b3358); color: var(--box-fg, #fff);" placeholder="Type your petition here..."></textarea>
+      <textarea id="question" autocomplete="off" required rows="2" placeholder="Type your question here..." style="background: var(--box-bg, #1b3358); color: var(--box-fg, #fff);"></textarea>
       <button type="submit">Ask</button>
     </form>
     <div id="answer" class="answer"></div>
     <button id="openSettings" class="settings-btn" type="button">⚙️ Settings</button>
     <div id="settingsModal" class="settings-modal" style="display:none;">
       <div class="settings-content">
-        <h2>Game Settings</h2>
+        <h2 id="settingsTitle" class="settings-title">Houssem Answers</h2>
         <div class="settings-section">
           <label for="themeColor"><span>Background Color</span>
             <input type="color" id="themeColor" value="#0a2342">
+                    <label for="settingsTitleColor"><span>Settings Title Color</span>
+                      <input type="color" id="settingsTitleColor" value="#19a7ce">
+                    </label>
           </label>
           <label for="containerColor"><span>Game Box Color</span>
             <input type="color" id="containerColor" value="#112d4e">
@@ -30,10 +33,14 @@
           <label for="accentColor"><span>Accent Color</span>
             <input type="color" id="accentColor" value="#3a7ca5">
           </label>
-        </div>
-        <div class="settings-section">
-          <label for="petitionGuide"><span>Petition Guide Text</span>
-            <input type="text" id="petitionGuide" value="Houssem please answer my question?" style="width:90%;">
+          <label for="boxBg"><span>Petition/Answer Box Color</span>
+            <input type="color" id="boxBg" value="#1b3358">
+          </label>
+          <label for="boxFg"><span>Petition/Answer Text Color</span>
+            <input type="color" id="boxFg" value="#fff">
+          </label>
+          <label for="petitionGuideColor"><span>Petition Guide Box Color</span>
+            <input type="color" id="petitionGuideColor" value="#1b3358">
           </label>
         </div>
         <div class="settings-section">

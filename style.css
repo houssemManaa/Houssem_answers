@@ -1,3 +1,105 @@
+@media (max-width: 600px) {
+  body, html {
+    margin-top: 0;
+    margin-bottom: 1.2rem;
+    color: var(--main-title-color, #19a7ce);
+    letter-spacing: 2.5px;
+    text-shadow: 0 4px 32px #3a7ca5, 0 0 16px #19a7cecc;
+    font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    box-sizing: border-box;
+  }
+  .settings-modal {
+    background: linear-gradient(120deg, #112d4e 70%, #3a7ca5 100%);
+    padding: 1.2vw 3vw 2vw 3vw;
+    border-radius: 24px;
+    box-shadow: 0 8px 40px 0 #19a7ce99, 0 1.5px 8px #3a7ca5;
+    width: 90vw;
+    max-width: 700px;
+    min-width: 320px;
+    min-height: 70vh;
+    text-align: center;
+    border: 2px solid #3a7ca5;
+    max-width: 100vw !important;
+    min-width: 0;
+    min-height: 60vh;
+    align-items: stretch;
+    justify-content: space-around;
+    font-size: 1.1rem;
+    padding: 0.7rem 0.7rem;
+    min-height: 2.2rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  textarea, .answer {
+    font-size: 1rem;
+    padding: 0.7rem;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  h1 {
+    font-size: 1.2rem;
+    padding: 0.5rem 0;
+  }
+  .settings-btn {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  select, input[type="text"], input[type="color"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 1rem;
+  }
+  .settings-section label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    width: 100%;
+  }
+  .settings-actions {
+    flex-direction: column;
+    gap: 0.7rem;
+    width: 100%;
+    align-items: stretch;
+  }
+}
+@media (max-width: 600px) {
+  .container {
+    max-width: 98vw !important;
+    min-width: 0;
+    padding: 2vw 2vw 2vw 2vw;
+    border-radius: 14px;
+    min-height: 60vh;
+  }
+  .settings-content {
+    min-width: 0;
+    max-width: 98vw;
+    padding: 1.2rem 0.7rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .petition-display {
+    font-size: 1.1rem;
+    padding: 0.7rem 0.7rem;
+    min-height: 2.2rem;
+  }
+  textarea, .answer {
+    font-size: 1rem;
+    padding: 0.7rem;
+  }
+  h1 {
+    font-size: 1.2rem;
+    padding: 0.5rem 0;
+  }
+  .settings-btn {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
 .settings-btn {
   margin-top: 2rem;
   padding: 0.6rem 1.5rem;
@@ -58,7 +160,7 @@ body {
 
 .container {
   background: linear-gradient(120deg, #112d4e 70%, #3a7ca5 100%);
-  padding: 3vw 3vw 2vw 3vw;
+  padding: 1vh 3vw 2vw 3vw;
   border-radius: 24px;
   box-shadow: 0 8px 40px 0 #19a7ce99, 0 1.5px 8px #3a7ca5;
   width: 90vw;
@@ -118,28 +220,37 @@ body {
 }
 
 h1 {
+  margin-top: 0;
+  padding-top: 0.5vh;
   margin-bottom: 1.2rem;
-  color: #19a7ce;
+  color: var(--main-title-color, #19a7ce);
   letter-spacing: 2.5px;
-  text-shadow: 0 2px 16px #3a7ca5, 0 0 8px #19a7ce99;
+  text-shadow: 0 4px 32px #3a7ca5, 0 0 16px #19a7cecc;
   font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
-  font-size: 2.1rem;
+    font-size: 5rem;
+    font-weight: 1000;
+  line-height: 1.1;
 }
 
 
 .petition-display {
-  background: rgba(58,124,165,0.15);
+  background: var(--petition-guide-bg, #1b3358);
   color: #f9f7f7;
   border-radius: 10px;
   padding: 1.2rem 1.5rem;
   margin-bottom: 2rem;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   min-height: 3.2rem;
   width: 100%;
-  border-left: 4px solid #f76c6c;
-  border-right: 4px solid #19a7ce;
-  box-shadow: 0 2px 8px #1b3358;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 2px 8px #3a7ca5;
   word-break: break-word;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 
@@ -158,6 +269,10 @@ textarea {
   box-shadow: 0 1px 4px #3a7ca5;
   outline: none;
   transition: box-shadow 0.2s;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
 textarea:focus {
   box-shadow: 0 2px 12px #19a7ce;
